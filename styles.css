@@ -1,0 +1,209 @@
+:root {
+  --bg-charcoal: #121212;
+  --surface-grey: #1e1e1e;
+  --surface-elevated: #252525;
+  --border-subtle: #2c2c2c;
+  --accent-orange: #ff6d00;
+  --accent-orange-hover: #ff8524;
+  --accent-orange-dim: rgba(255, 109, 0, 0.14);
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --success-green: #22c55e;
+  --danger-red: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-charcoal);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-charcoal);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Oswald', 'Montserrat', sans-serif;
+}
+
+.font-heading {
+  font-family: 'Montserrat', 'Inter', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Industrial Card & Interactive Elements */
+.industrial-card {
+  background-color: var(--surface-grey);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.interactive-tile {
+  background-color: var(--surface-grey);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.interactive-tile:hover {
+  border-color: rgba(255, 109, 0, 0.55);
+  background-color: #232323;
+}
+
+.interactive-tile:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.interactive-tile.is-selected {
+  border-color: var(--accent-orange);
+  background: linear-gradient(135deg, rgba(255, 109, 0, 0.16) 0%, rgba(30, 30, 30, 0.98) 100%);
+  box-shadow: 0 0 0 1px var(--accent-orange), 0 10px 28px -10px rgba(255, 109, 0, 0.45);
+}
+
+/* Slot Cards */
+.slot-card {
+  background-color: var(--surface-grey);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.slot-card:hover {
+  border-color: rgba(255, 109, 0, 0.6);
+  transform: translateY(-2px);
+}
+
+.slot-card.is-selected {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #121212;
+  box-shadow: 0 10px 24px -8px rgba(255, 109, 0, 0.55);
+}
+
+.slot-card.is-selected .slot-badge {
+  background-color: #121212;
+  color: var(--accent-orange);
+  border-color: #121212;
+}
+
+.slot-card.is-selected .slot-subtext {
+  color: #1e1e1e;
+}
+
+/* Primary & Secondary Buttons */
+.btn-primary {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-orange-hover);
+  box-shadow: 0 8px 20px -6px rgba(255, 109, 0, 0.55);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: #262626;
+  color: var(--text-primary);
+  border: 1px solid #383838;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-orange);
+  background-color: #2c2c2c;
+}
+
+/* QR Container - crisp white quiet zone so camera scanners read reliably */
+.qr-frame {
+  background-color: #ffffff;
+  padding: 12px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.qr-frame img,
+.qr-frame canvas {
+  display: block;
+  width: 148px !important;
+  height: 148px !important;
+}
+
+/* Subtle Industrial Grid Background */
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255, 109, 0, 0.14) 0%, transparent 45%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+select option {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-orange);
+}
+
+/* Toast animations */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.22s ease-out forwards;
+}
+
+/* Sticky section scroll offset for fixed header */
+section[id] {
+  scroll-margin-top: 84px;
+}
